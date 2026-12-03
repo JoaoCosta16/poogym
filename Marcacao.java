@@ -1,12 +1,15 @@
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
  
 /**
  * Representa a marcacao de um socio numa atividade, com os respetivos valores financeiros.
  * @author Gustavo e João
- * @version 3.0
+ * @version 4.0
  */
-public class Marcacao {
+public class Marcacao implements Serializable, Comparable<Marcacao> {
+    private static final long serialVersionUID = 1L;
+
     private Socio socio;
     private Atividade atividade;
     private LocalDateTime dataHora;
@@ -78,15 +81,26 @@ public class Marcacao {
     }
  
     /**
+     * Compara duas marcacoes com base no preco final.
+     * @param outraMarcacao marcacao a comparar
+     * @return valor negativo, zero ou positivo se esta marcacao for menor, igual ou maior que a outra marcacao
+     */
+    @Override
+    public int compareTo(Marcacao outraMarcacao) {
+        return Double.compare(outraMarcacao.precoFinal, this.precoFinal);
+    }
+
+    /**
      * Devolve a descricao textual da marcacao.
      * @return texto com os dados da marcacao
      */
+    @Override
     public String toString() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         return "socio: " + socio.getNomeSocio() + " (" + socio.getNumeroSocio() + "), atividade: " + atividade.getNomeAtividade()
                 + ", data: " + dataHora.format(formatter)
-                + ", base: " + precoBase 
-                + " EUR, poupanca: " + poupanca
-                + " EUR, final: " + precoFinal + " EUR";
+                + ", base: " + String.format("%.2f", precoBase)
+                + " EUR, poupanca: " + String.format("%.2f", poupanca)
+                + " EUR, final: " + String.format("%.2f", precoFinal) + " EUR";
     }
 }

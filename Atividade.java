@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
  
@@ -6,34 +7,33 @@ import java.time.format.DateTimeFormatter;
  * @author Gustavo e João
  * @version 3.0
  */
-public class Atividade {
+public abstract class Atividade implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nomeAtividade;
     private Instrutor instrutor;
     private LocalDateTime inicio;
     private int duracao;
     private double custoBase;
-    private String tipoAtividade; 
  
     /**
-     * cria uma atividade
+     * Cria uma atividade
      * @param nomeAtividade nome da atividade
      * @param instrutor instrutor responsavel
      * @param inicio data e hora de inicio
      * @param duracao duracao em minutos
      * @param custoBase custo base em euros
-     * @param tipoAtividade tipo de atividade
      */
-    public Atividade(String nomeAtividade, Instrutor instrutor, LocalDateTime inicio, int duracao, double custoBase, String tipoAtividade) {
+    public Atividade(String nomeAtividade, Instrutor instrutor, LocalDateTime inicio, int duracao, double custoBase) {
         this.nomeAtividade = nomeAtividade;
         this.instrutor = instrutor;
         this.inicio = inicio;
         this.duracao = duracao;
         this.custoBase = custoBase;
-        this.tipoAtividade = tipoAtividade;
     }
  
     /**
-     * obtem o nome da atividade
+     * Obtem o nome da atividade
      * @return nome da atividade
      */
     public String getNomeAtividade() {
@@ -41,7 +41,7 @@ public class Atividade {
     }
  
     /**
-     * obtem o instrutor.
+     * Obtem o instrutor.
      * @return instrutor 
      */
     public Instrutor getInstrutor() {
@@ -73,17 +73,22 @@ public class Atividade {
     }
 
     /**
-     * obtem o tipo de atividade
-     * @return tipo de atividade
+     * Obtem a capacidade maxima da atividade
+     * @return numero maximo de participantes
      */
-    public String getTipoAtividade() {
-        return tipoAtividade;
-    }
+    public abstract int getCapacidadeMaxima();
  
+    /**
+     * Indica se a atividade e uma aula de grupo (true) ou sessao de personal training (false).
+     * @return true se for aula de grupo, false caso contrario
+     */
+    public abstract boolean isAulaGrupo();
+
     /**
      * Devolve a descricao da aula
      * @return texto com os dados da atividade
      */
+    @Override 
     public String toString() {
         return "Nome: " + nomeAtividade + ", Instrutor: " + instrutor.getNomeInstrutor()
                 + ", Inicio: " + inicio.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))

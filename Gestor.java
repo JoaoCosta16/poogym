@@ -150,15 +150,8 @@ public class Gestor {
         Atividade a = m.getAtividade();
         int ocupacaoAtual = contarMarcacoesPorAtividade(a);
 
-        if (a.getTipoAtividade().equalsIgnoreCase("AULAGRUPO")) {
-            AulaGrupo aula = (AulaGrupo) a;
-            if (ocupacaoAtual >= aula.getCapacidadeMaxima()) {
-                return false;
-            }
-        } else {
-            if(ocupacaoAtual >= 1) {
-                return false;
-            }
+        if (ocupacaoAtual >= a.getCapacidadeMaxima()) {
+            return false;
         }
 
         marcacoes.add(m);
@@ -174,7 +167,7 @@ public class Gestor {
         int empresa = 0;
 
         for (Socio s : socios) {
-            if (s.getTipoSocio().equalsIgnoreCase("INDIVIDUAL")) {
+            if (s.isIndividual()) {
                 individuais++;
             }
             else {
@@ -193,7 +186,7 @@ public class Gestor {
         int sessoesPt = 0;
 
         for (Atividade a : atividades) {
-            if (a.getTipoAtividade().equalsIgnoreCase("AULAGRUPO")) {
+            if (a.isAulaGrupo()) {
                 aulasGrupo++;
             }
             else {

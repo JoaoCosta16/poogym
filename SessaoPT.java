@@ -3,13 +3,14 @@ import java.time.LocalDateTime;
 /**
  * Representa uma sessao de personal training com um nivel de treino
  * @author Gustavo e João
- * @version 3.0
+ * @version 4.0
  */
 public class SessaoPT extends Atividade {
+    private static final long serialVersionUID = 1L;
     private String nivelTreino;
 
     /**
-     * cria uma sessao de personal training
+     * Cria uma sessao de personal training
      * @param nomeAtividade nome da sessao
      * @param instrutor instrutor responsavel
      * @param inicio data e hora de inicio
@@ -17,20 +18,38 @@ public class SessaoPT extends Atividade {
      * @param nivelTreino Iniciação, Intermédio ou Avançado
      */
     public SessaoPT(String nomeAtividade, Instrutor instrutor, LocalDateTime inicio, int duracao, String nivelTreino) {
-        super(nomeAtividade, instrutor, inicio, duracao, calcularCustoBase(nivelTreino), "SESSAOPT");
+        super(nomeAtividade, instrutor, inicio, duracao, calcularCustoBase(nivelTreino));
         this.nivelTreino = nivelTreino;
     }
 
     /**
-     * devolde o nivel treino
+     * Devolve o nivel treino
      * @return nivel de treino
      */
     public String getNivelTreino() {
         return nivelTreino;
     }
 
+    /**
+     * Devolve a capacidade maxima de uma sessao de personal training (1 participante).
+     * @return 1
+     */
+    @Override
+    public int getCapacidadeMaxima() {
+        return 1;
+    }
+
+    /**
+     * Indica que esta atividade nao e uma aula de grupo.
+     * @return false
+     */
+    @Override
+    public boolean isAulaGrupo() {
+        return false;
+    }
+
      /**
-     * da o valor de cada aula
+     * Devolve o valor de cada aula
      * @return custo base
      */
     private static double calcularCustoBase(String nivelTreino) {
@@ -47,9 +66,10 @@ public class SessaoPT extends Atividade {
     }
 
     /**
-     * devolve a descricao da sessaopt
+     * Devolve a descricao da sessaopt
      * @return texto com os dados da sessao
      */
+    @Override
     public String toString() {
         return "[Sessao PT] " + super.toString() + ", Nivel: " + nivelTreino;
     }

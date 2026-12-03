@@ -3,9 +3,11 @@ import java.time.LocalDateTime;
 /**
  * Representa uma aula de grupo com modalidade e capacidade maxima.
  * @author Gustavo e João
- * @version 3.0
+ * @version 4.0
  */
 public class AulaGrupo extends Atividade {
+    private static final long serialVersionUID = 1L;
+
     private String modalidade;
     private int capacidadeMaxima;
  
@@ -19,7 +21,7 @@ public class AulaGrupo extends Atividade {
      * @param capacidadeMaxima numero maximo de participantes
      */
     public AulaGrupo(String nomeAtividade, Instrutor instrutor, LocalDateTime inicio, int duracao, String modalidade, int capacidadeMaxima) {
-        super(nomeAtividade, instrutor, inicio, duracao, calcularCustoBase(modalidade), "AULAGRUPO");
+        super(nomeAtividade, instrutor, inicio, duracao, calcularCustoBase(modalidade));
         this.modalidade = modalidade;
         this.capacidadeMaxima = capacidadeMaxima;
     }
@@ -36,10 +38,20 @@ public class AulaGrupo extends Atividade {
      * Obtem a capacidade maxima.
      * @return capacidade maxima de participantes
      */
+    @Override 
     public int getCapacidadeMaxima() {
         return capacidadeMaxima;
     }
  
+    /**
+     * Indica que esta atividade e uma aula de grupo.
+     * @return true
+     */
+    @Override
+    public boolean isAulaGrupo() {
+        return true;
+    }
+
     private static double calcularCustoBase(String modalidade) {
         if (modalidade.equalsIgnoreCase("Yoga")) {
             return 8.00;
@@ -61,6 +73,7 @@ public class AulaGrupo extends Atividade {
      * Devolve a descricao textual da aula de grupo.
      * @return texto com os dados da aula
      */
+    @Override
     public String toString() {
         return "[Aula de Grupo] " + super.toString() + ", Modalidade: " + modalidade + ", Capacidade: " + capacidadeMaxima;
     }

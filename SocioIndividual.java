@@ -2,41 +2,40 @@ import java.time.LocalDate;
 /**
  * SocioIndividual
  * @author Gustavo e João
- * @version 1.0
+ * @version 2.0
  */
 
 public class SocioIndividual extends Socio{
+    private static final long serialVersionUID = 1L;
+
     private int anoNascimento;
 
     /**
-     * cria socio individual
+     * Cria socio individual
      * @param nomeSocio nome do socio
      * @param numeroSocio numero unico do socio
      * @param mailSocio e-mail do socio
      * @param anoNascimento ano de nascimento do socio
      */
-
     public SocioIndividual(String nomeSocio, int numeroSocio, String mailSocio, int anoNascimento){
-        super(nomeSocio, numeroSocio, mailSocio,"INDIVIDUAL", calcularDesconto(anoNascimento));
+        super(nomeSocio, numeroSocio, mailSocio);
         this.anoNascimento = anoNascimento;
     }
 
      /**
-     * obtem o ano de nascimento
+     * Obtem o ano de nascimento
      * @return ano de nascimento
      */
-
      public int getAnoNascimento() {
         return anoNascimento;
     }
     
     /**
-     * calcula o desconto de um socio individual com base no ano de nascimento
-     * @param anoNascimento ano de nascimento do socio
+     * Calcula o desconto de um socio individual com base no ano de nascimento
      * @return percentagem de desconto
      */
-    
-    private static int calcularDesconto(int anoNascimento){
+    @Override
+    public int getDesconto(){
         int idade = LocalDate.now().getYear() - anoNascimento;
         if (idade < 18) {
             return 10;
@@ -48,10 +47,19 @@ public class SocioIndividual extends Socio{
     }
    
     /**
-     * devolve a descricao textual do socio individual
+     * Indica se o socio e individual ou nao
+     * @return true se for socio individual, false caso contrario
+     */
+    @Override
+    public boolean isIndividual() {
+        return true;
+    }
+
+    /**
+     * Devolve a descricao textual do socio individual
      * @return texto com os dados do socio
      */
-
+    @Override
     public String toString() {
         return "[Individual] " + super.toString() + ", Ano de Nascimento: " + anoNascimento;
     }

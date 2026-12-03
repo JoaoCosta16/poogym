@@ -1,15 +1,19 @@
+import java.io.Serializable;
+
 /**
  * Classe Instrutor
  * @author Gustavo e João
- * @version 2.0
+ * @version 3.0
  */
-public class Instrutor {
+public class Instrutor implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nomeInstrutor;
     private String generoInstrutor;
     private String formacaoInstrutor;
  
     /**
-     * cria um instrutor
+     * Cria um instrutor
      * @param nomeInstrutor nome do instrutor
      * @param generoInstrutor genero do instrutor
      * @param formacaoInstrutor cursos e formacoes do instrutor
@@ -21,7 +25,7 @@ public class Instrutor {
     }
  
     /**
-     * obtem o nome do instrutor
+     * Obtem o nome do instrutor
      * @return nome do instrutor
      */
     public String getNomeInstrutor() {
@@ -29,7 +33,7 @@ public class Instrutor {
     }
  
     /**
-     * obtem o genero do instrutor
+     * Obtem o genero do instrutor
      * @return genero do instrutor
      */
     public String getGeneroInstrutor() {
@@ -37,7 +41,7 @@ public class Instrutor {
     }
  
     /**
-     * obtem a formacao do instrutor
+     * Obtem a formacao do instrutor
      * @return formacao do instrutor
      */
     public String getFormacaoInstrutor() {
