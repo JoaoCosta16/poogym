@@ -1,3 +1,7 @@
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -367,6 +371,63 @@ public class Gestor {
         ArrayList<Marcacao> ordenadas = new ArrayList<>(marcacoes);
         Collections.sort(ordenadas);
         return ordenadas;
+    }
+
+    /**
+     * Metodo auxiliar que le todas as linhas nao vazias de um ficheiro de texto e separa os campos por ';'
+     * @param nomeFicheiro caminho para o ficheiro a ler
+     * @return lista de arrays de strings com os campos de cada linha
+     */
+    private ArrayList<String[]> lerLinhasFicheiro(String nomeFicheiro) {
+        ArrayList<String[]> linhas = new ArrayList<>();
+        File ficheiro = new File(nomeFicheiro);
+        if(!ficheiro.exists()) {
+            return linhas;
+        }
+
+        try (BufferedReader br = new BufferedReader(new FileReader(ficheiro))) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                linha = linha.trim();
+                if(!linha.isEmpty()) {
+                    linhas.add(linha.split(";"));
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao ler o ficheiro " + nomeFicheiro + ": " + e.getMessage());
+        }
+
+        return linhas;
+    }
+
+    /**
+     * Carrega os socios a partir de um ficheiro de texto, caso exista.
+     * @param nomeFicheiro caminho para o ficheiro de socios
+     */
+    public void carregarSocios(String nomeFicheiro) {
+        for (String[] partes : lerLinhasFicheiro(nomeFicheiro)) {
+            try {
+                String tipo = partes[0].trim();
+                if (tipo.equalsIgnoreCase("INDIVIDUAL") && partes.length == 5) {
+                    String nome = partes[1].trim();
+                    int numero = Integer.parseInt(partes[2].trim());
+                    String email = partes[3].trim();
+                    int anoNascimento = Integer.parseInt(partes[4].trim());
+                    adicionarSocio(new SocioIndividual(nome, numero, email, anoNascimento));
+                } else if (tipo.equalsIgnoreCase("EMPRESA") && partes.length == 6) {
+                    String nome = partes[1].trim();
+                    int numero = Integer.parseInt(partes[2].trim());
+                    String email = partes[3].trim();
+                    int nif = Integer.parseInt(partes[4].trim());
+                    String nomeEmpresa = partes[5].trim();
+                    adicionarSocio(new SocioEmpresa(nome, numero, email, nif, nomeEmpresa));
+                } else {
+                    System.out.println("Aviso: Linha invalida em " + nomeFicheiro);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Aviso: Erro numerico ao ler socio em " + nomeFicheiro);
+            }
+        }
     }
 
     /**

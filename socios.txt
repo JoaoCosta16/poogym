@@ -1,0 +1,6 @@
+INDIVIDUAL;Joao Santos;101;joao@gmail.com;2010
+INDIVIDUAL;Maria Luisa;102;maria@gmail.com;1995
+INDIVIDUAL;Antonio Dias;103;antonio@gmail.com;1955
+EMPRESA;Rita Ramos;201;rita@gmail.com;501234567;TechSolutions
+EMPRESA;Bernardo Cruz;202;bcruz@gmail.com;509876543;InovSoft
+EMPRESA;Sofia Ferreira;203;sofia@gmail.com;505555555;GlobalConsult
