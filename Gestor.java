@@ -1,5 +1,6 @@
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * Classe Gestor
@@ -303,6 +304,16 @@ public class Gestor {
      */
     public ArrayList<Marcacao> getMarcacoes() {
         return new ArrayList<>(marcacoes);
+    }
+
+    /**
+     * Obtem a lista com todas as marcacoes ordenadas por preco final
+     * @return lista de marcacoes ordenadas
+     */    
+    public ArrayList<Marcacao> getMarcacoesOrdenadasPreco() {
+        ArrayList<Marcacao> ordenadas = new ArrayList<>(marcacoes);
+        Collections.sort(ordenadas);
+        return ordenadas;
     }
 
     /**

@@ -95,6 +95,7 @@ public class Menu {
             System.out.println("8 - Resumo de Atividades");
             System.out.println("9 - Mais Popular");
             System.out.println("10 - Valores Socio");
+            System.out.println("11 - Listar Marcacoes Ordenadas");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -139,6 +140,10 @@ public class Menu {
                     break;
                 case 10:
                     valoresSocio();
+                    esperarEnter();
+                    break;
+                case 11:
+                    listarMarcacoesOrdenadas();
                     esperarEnter();
                     break;
                 case 0:
@@ -418,5 +423,18 @@ public class Menu {
         System.out.println(socio);
         System.out.printf("Total gasto: %.2f EUR\n", totalGasto);
         System.out.printf("Total poupado: %.2f EUR\n", totalPoupado);
+    }
+
+    private void listarMarcacoesOrdenadas() {
+        System.out.println("---Lista de Marcacoes Ordenadas---");
+        
+        ArrayList<Marcacao> ordenadas = gestor.getMarcacoesOrdenadasPreco();
+        if(ordenadas.isEmpty()) {
+            System.out.println("Nao existem marcacoes registadas.");
+            return;
+        }
+        for (Marcacao m : ordenadas) {
+            System.out.println(m);
+        }
     }
 }
