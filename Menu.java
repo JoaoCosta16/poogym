@@ -96,6 +96,8 @@ public class Menu {
             System.out.println("9 - Mais Popular");
             System.out.println("10 - Valores Socio");
             System.out.println("11 - Listar Marcacoes Ordenadas");
+            System.out.println("12 - Faturacao por Categoria");
+            System.out.println("13 - Socio Mais Poupado");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -144,6 +146,14 @@ public class Menu {
                     break;
                 case 11:
                     listarMarcacoesOrdenadas();
+                    esperarEnter();
+                    break;
+                case 12:
+                    faturacaoPorCategoria();
+                    esperarEnter();
+                    break;
+                case 13:
+                    socioMaisPoupado();
                     esperarEnter();
                     break;
                 case 0:
@@ -424,7 +434,10 @@ public class Menu {
         System.out.printf("Total gasto: %.2f EUR\n", totalGasto);
         System.out.printf("Total poupado: %.2f EUR\n", totalPoupado);
     }
-
+    
+    /**
+     * Apresenta no terminal as marcacoes ordenadas por preco
+     */
     private void listarMarcacoesOrdenadas() {
         System.out.println("---Lista de Marcacoes Ordenadas---");
         
@@ -435,6 +448,42 @@ public class Menu {
         }
         for (Marcacao m : ordenadas) {
             System.out.println(m);
+        }
+    }
+
+    /**
+     * Apresenta no terminal o valor faturado por cada tipo de atividade
+     */
+    private void faturacaoPorCategoria() {
+        System.out.println("---Faturacao por Categoria de Atividade---");
+        double[] faturacao = gestor.calcularFaturacaoPorCategoria();
+        double total = faturacao[0] + faturacao[1];
+
+        System.out.printf("Aulas de Grupo: %.2f EUR\n", faturacao[0]);
+        System.out.printf("Sessoes de PT: %.2f EUR\n", faturacao[1]);
+        System.out.printf("Total Faturado: %.2f EUR\n", total);
+    }
+
+    /**
+     * Apresenta no terminal o ou os socios que mais pouparam
+     */
+    private void socioMaisPoupado() {
+        System.out.println("---Socio Mais Poupado---");
+
+        ArrayList<Socio>  maisPoupados = gestor.calcularSocioMaisPoupado();
+        if (maisPoupados.isEmpty()) {
+            System.out.println("Nao existem poupancas registadas");
+            return;
+        }
+        double poupanca = gestor.calcularValoresSocio(maisPoupados.get(0))[1];
+        if (maisPoupados.size() == 1) {
+            System.out.printf("Socio que mais poupou (%.2f EUR):\n", poupanca);
+            System.out.println(maisPoupados.get(0));
+        } else {
+            System.out.printf("Socios que mais pouparam (%.2f EUR cada):\n", poupanca);
+            for (Socio s : maisPoupados) {
+                System.out.println(s);
+            }
         }
     }
 }

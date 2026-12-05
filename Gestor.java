@@ -225,11 +225,30 @@ public class Gestor {
     }
 
     /**
+     * Calcula a faturacao separada por tipo de atividade (Aulas de Grupo e SessoesPT)
+     * @return um array de doubles onde o indice 0 representa a faturacao das Aulas de Grupo e 1 representa a faturacao das SessoesPT
+     */
+
+    public double[] calcularFaturacaoPorCategoria() {
+        double faturacaoAulasGrupo = 0.0;
+        double faturacaoSessoesPT = 0.0;
+
+        for (Marcacao m : marcacoes) {
+            if(m.getAtividade().isAulaGrupo()) {
+                faturacaoAulasGrupo += m.getPrecoFinal();
+            } else {
+                faturacaoSessoesPT += m.getPrecoFinal();
+            }
+        }
+        return new double[] {faturacaoAulasGrupo, faturacaoSessoesPT};
+    }
+
+    /**
      * Calcula o valor total gasto e o valor total poupado por um socio
      * @param socio o socio a consultar
      * @return um array de doubles onde o indice 0 representa o valor gasto por um socio e 1 representa o valor poupado
      */
-    public double[] calcularValoresSocio(Socio socio) {
+    public double[] calcularValoresSocio(Socio socio) { //fica  basicamente na mesma. A diferenca vem do getDesconto que funciona por polimorfismo
         double totalGasto = 0.0;
         double totalPoupado = 0.0;
 
@@ -244,6 +263,40 @@ public class Gestor {
 
         return new double[] {totalGasto, totalPoupado};
     }
+
+    /**
+     * Determina o ou os socios que mais pouparam gracas aos descontos
+     * @return lista com o ou os socio(s) mais poupado(s), ou lista vazia
+     */
+    public ArrayList<Socio> calcularSocioMaisPoupado() {
+        ArrayList <Socio> maisPoupados = new ArrayList<>();
+
+        if (socios.isEmpty() || marcacoes.isEmpty()) {
+            return maisPoupados;
+        }
+
+        double maiorPoupanca = 0.0;
+        for (Socio s : socios) {
+            double poupanca = calcularValoresSocio(s)[1];
+            if(poupanca > maiorPoupanca) {
+                maiorPoupanca = poupanca;
+            }
+        }
+
+        if (maiorPoupanca <= 0.0) {
+            return maisPoupados;
+        }
+
+        for (Socio s : socios) {
+            double poupanca = calcularValoresSocio(s)[1];
+            if (poupanca == maiorPoupanca) {
+                maisPoupados.add(s);
+            }
+        }
+
+        return maisPoupados;
+    }
+
 
     /**
      * Determina a ou as atividades com o maior numero de marcacoes associadas. Em caso de empate devolve todas as atividades que partilhem o maior numero de marcacoes
