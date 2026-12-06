@@ -490,4 +490,41 @@ public class Gestor {
         this.adicionarMarcacao(m5);
         this.adicionarMarcacao(m6);
     }
+
+    /**
+     * Atualiza os totais gastos e poupados de todos os socios numa unica passagem pelas marcacoes
+     */
+    public void atualizarValoresSocios() {
+        for (Socio s : socios) {
+            s.limparValores();
+        }
+        for (Marcacao m : marcacoes) {
+            m.getSocio().somarValores(m);
+        }
+    }
+
+    /**
+     * Repoe uma marcacao lida do ficheiro, ligando-a aos socios e atividades que ja estao em memoria
+     * @param lida marcacao lida do ficheiro de objetos
+     * @return true se a marcacao for adicionada, false se ja existir ou nao houver vaga
+     */
+    public boolean reporMarcacao(Marcacao lida) {
+        Socio socio = procurarSocio(lida.getSocio().getNumeroSocio());
+        if (socio == null) {
+            socio = lida.getSocio();
+            adicionarSocio(socio);
+        }
+        Atividade atividade = procurarAtividade(lida.getAtividade().getNomeAtividade());
+        if (atividade == null) {
+            atividade = lida.getAtividade();
+            adicionarInstrutor(atividade.getInstrutor());
+            adicionarAtividade(atividade);
+        }
+        for (Marcacao m : marcacoes) {
+            if (m.getSocio() == socio && m.getAtividade() == atividade) {
+                return false;
+            }
+        }
+        return adicionarMarcacao(new Marcacao(socio, atividade, lida.getDataHora()));
+    }
 }

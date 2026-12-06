@@ -1,0 +1,3 @@
+Carlos Silva;M;Educacao Fisica
+Ana Maria;F;Curso PT
+Pedro Miguel;M;Curso de Cross Fit

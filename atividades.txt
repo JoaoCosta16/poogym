@@ -1,0 +1,8 @@
+GRUPO;Yoga Matinal;Ana Maria;2026-11-02T08:30;60;Yoga;15
+GRUPO;Spinning Cardio;Carlos Silva;2026-11-02T18:00;45;Spinning;20
+GRUPO;Zumba Fitness;Ana Maria;2026-11-03T19:00;50;Zumba;25
+GRUPO;CrossFit WOD;Pedro Miguel;2026-11-04T17:30;60;CrossFit;12
+PT;PT Adaptacao Funcional;Carlos Silva;2026-11-02T10:00;60;Iniciacao
+PT;PT Hipertrofia;Pedro Miguel;2026-11-02T14:00;60;Intermedio
+PT;PT Performance Atletica;Pedro Miguel;2026-11-03T11:00;90;Avancado
+PT;PT Mobilidade e Postura;Ana Maria;2026-11-04T15:00;45;Iniciacao

@@ -70,4 +70,40 @@ public abstract class Socio implements Serializable {
     public String toString() {
         return "Nome: " + nomeSocio + ", Numero: " + numeroSocio + ", Mail: " + mailSocio + ", Tipo: " + (isIndividual() ? "Individual" : "Empresa") + ", Desconto: " + getDesconto() + "%";
     }
+
+    private double totalGasto;
+    private double totalPoupado;
+
+    /**
+     * Coloca a zero os totais gastos e poupados do socio
+     */
+    public void limparValores() {
+        totalGasto = 0.0;
+        totalPoupado = 0.0;
+    }
+
+    /**
+     * Soma os valores de uma marcacao aos totais do socio
+     * @param marcacao marcacao deste socio
+     */
+    public void somarValores(Marcacao marcacao) {
+        totalGasto += marcacao.getPrecoFinal();
+        totalPoupado += marcacao.getPoupanca();
+    }
+
+    /**
+     * Obtem o total gasto calculado em atualizarValoresSocios
+     * @return total gasto em euros
+     */
+    public double getTotalGasto() {
+        return totalGasto;
+    }
+
+    /**
+     * Obtem o total poupado calculado em atualizarValoresSocios
+     * @return total poupado em euros
+     */
+    public double getTotalPoupado() {
+        return totalPoupado;
+    }
 }

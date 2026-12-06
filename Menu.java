@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -11,6 +12,7 @@ import java.util.Scanner;
 public class Menu {
     private Gestor gestor;
     private Scanner sc;
+    private GestorFicheiros ficheiros;
 
     /**
      * Constroi o menu e inicializa o motor de gestao, do scanner e carrega dados predefinidos
@@ -20,6 +22,10 @@ public class Menu {
         this.sc = new Scanner(System.in);
         
         this.gestor.carregarDados();
+        this.ficheiros = new GestorFicheiros(this.gestor);
+        for (String erro : this.ficheiros.carregarTudo()) {
+            System.out.println(erro);
+        }
     }
 
     /**
@@ -98,6 +104,7 @@ public class Menu {
             System.out.println("11 - Listar Marcacoes Ordenadas");
             System.out.println("12 - Faturacao por Categoria");
             System.out.println("13 - Socio Mais Poupado");
+            System.out.println("14 - Valores de Todos os Socios");
             System.out.println("0 - Sair");
             System.out.print("Escolha uma opcao: ");
 
@@ -156,8 +163,18 @@ public class Menu {
                     socioMaisPoupado();
                     esperarEnter();
                     break;
+                case 14:
+                    valoresTodosSocios();
+                    esperarEnter();
+                    break;
                 case 0:
                     System.out.println("A sair...");
+                    try {
+                        ficheiros.guardarMarcacoes();
+                        System.out.println("Marcacoes guardadas.");
+                    } catch (IOException e) {
+                        System.out.println("Erro a guardar marcacoes: " + e.getMessage());
+                    }
                     break;
                 default:
                     System.out.println("Opcao invalida!");
@@ -484,6 +501,18 @@ public class Menu {
             for (Socio s : maisPoupados) {
                 System.out.println(s);
             }
+        }
+    }
+
+    /**
+     * Apresenta no terminal o valor gasto e poupado por cada socio
+     */
+    private void valoresTodosSocios() {
+        System.out.println("---Valores de Todos os Socios---");
+        gestor.atualizarValoresSocios();
+        for (Socio s : gestor.getSocios()) {
+            System.out.printf("%s (%d) - Gasto: %.2f EUR, Poupado: %.2f EUR\n",
+                    s.getNomeSocio(), s.getNumeroSocio(), s.getTotalGasto(), s.getTotalPoupado());
         }
     }
 }
