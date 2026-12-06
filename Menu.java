@@ -21,7 +21,6 @@ public class Menu {
         this.gestor = new Gestor();
         this.sc = new Scanner(System.in);
         
-        this.gestor.carregarDados();
         this.ficheiros = new GestorFicheiros(this.gestor);
         for (String erro : this.ficheiros.carregarTudo()) {
             System.out.println(erro);

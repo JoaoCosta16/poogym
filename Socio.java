@@ -12,6 +12,8 @@ public abstract class Socio implements Serializable {
     private String nomeSocio;
     private int numeroSocio;
     private String mailSocio;
+    private double totalGasto;
+    private double totalPoupado;
     
     /**
      * Construtor da classe Socio
@@ -70,9 +72,6 @@ public abstract class Socio implements Serializable {
     public String toString() {
         return "Nome: " + nomeSocio + ", Numero: " + numeroSocio + ", Mail: " + mailSocio + ", Tipo: " + (isIndividual() ? "Individual" : "Empresa") + ", Desconto: " + getDesconto() + "%";
     }
-
-    private double totalGasto;
-    private double totalPoupado;
 
     /**
      * Coloca a zero os totais gastos e poupados do socio

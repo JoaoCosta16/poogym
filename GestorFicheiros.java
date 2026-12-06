@@ -11,9 +11,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 /**
- * Responsavel pela leitura e escrita dos ficheiros de instrutores, atividades e marcacoes
+ * Responsavel pela leitura e escrita dos ficheiros de socios, instrutores, atividades e marcacoes
  * @author Gustavo e João
- * @version 1.0
+ * @version 2.0
  */
 public class GestorFicheiros {
     private static final String FICHEIRO_SOCIOS = "socios.txt";
@@ -41,7 +41,7 @@ public class GestorFicheiros {
      */
     public ArrayList<String> carregarTudo() {
         erros.clear();
-        gestor.carregarSocios(FICHEIRO_SOCIOS);
+        carregarSocios();
         carregarInstrutores();
         carregarAtividades();
         carregarMarcacoes();
@@ -56,9 +56,9 @@ public class GestorFicheiros {
         if (falhaMarcacoes) {
             throw new IOException("o ficheiro existente nao foi lido e nao sera substituido");
         }
-        ObjectOutputStream saida = new ObjectOutputStream(new FileOutputStream(FICHEIRO_MARCACOES));
-        saida.writeObject(gestor.getMarcacoes());
-        saida.close();
+        try (ObjectOutputStream saida = new ObjectOutputStream(new FileOutputStream(FICHEIRO_MARCACOES))) {
+            saida.writeObject(gestor.getMarcacoes());
+        }
     }
 
     private ArrayList<String> lerLinhas(String nomeFicheiro) {
@@ -67,18 +67,47 @@ public class GestorFicheiros {
         if (!ficheiro.exists()) {
             return linhas;
         }
-        try {
-            BufferedReader leitor = new BufferedReader(new FileReader(ficheiro));
+        try (BufferedReader leitor = new BufferedReader(new FileReader(ficheiro))) {
             String linha = leitor.readLine();
             while (linha != null) {
                 linhas.add(linha.trim());
                 linha = leitor.readLine();
             }
-            leitor.close();
         } catch (IOException e) {
             erros.add("Erro a ler " + nomeFicheiro + ": " + e.getMessage());
         }
         return linhas;
+    }
+
+    private void carregarSocios() {
+        ArrayList<String> linhas = lerLinhas(FICHEIRO_SOCIOS);
+        for (int i = 0; i < linhas.size(); i++) {
+            if (linhas.get(i).isEmpty()) {
+                continue;
+            }
+            String[] partes = linhas.get(i).split(";");
+            try {
+                String tipo = partes[0].trim();
+                if (tipo.equalsIgnoreCase("INDIVIDUAL") && partes.length == 5) {
+                    String nome = partes[1].trim();
+                    int numero = Integer.parseInt(partes[2].trim());
+                    String email = partes[3].trim();
+                    int anoNascimento = Integer.parseInt(partes[4].trim());
+                    gestor.adicionarSocio(new SocioIndividual(nome, numero, email, anoNascimento));
+                } else if (tipo.equalsIgnoreCase("EMPRESA") && partes.length == 6) {
+                    String nome = partes[1].trim();
+                    int numero = Integer.parseInt(partes[2].trim());
+                    String email = partes[3].trim();
+                    int nif = Integer.parseInt(partes[4].trim());
+                    String nomeEmpresa = partes[5].trim();
+                    gestor.adicionarSocio(new SocioEmpresa(nome, numero, email, nif, nomeEmpresa));
+                } else {
+                    erros.add(FICHEIRO_SOCIOS + " linha " + (i + 1) + ": tipo de socio ou numero de campos invalido");
+                }
+            } catch (NumberFormatException e) {
+                erros.add(FICHEIRO_SOCIOS + " linha " + (i + 1) + ": numero invalido");
+            }
+        }
     }
 
     private void carregarInstrutores() {
@@ -137,23 +166,18 @@ public class GestorFicheiros {
         throw new IllegalArgumentException("tipo de atividade ou numero de campos invalido");
     }
 
+    @SuppressWarnings("unchecked")
     private void carregarMarcacoes() {
         File ficheiro = new File(FICHEIRO_MARCACOES);
         if (!ficheiro.exists()) {
             return;
         }
-        try {
-            ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro));
+        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro))) {
             ArrayList<Marcacao> lidas = (ArrayList<Marcacao>) entrada.readObject();
-            entrada.close();
             for (Marcacao m : lidas) {
                 gestor.reporMarcacao(m);
             }
-        } catch (IOException e) {
-            registarFalha(e.getMessage());
-        } catch (ClassNotFoundException e) {
-            registarFalha(e.getMessage());
-        } catch (ClassCastException e) {
+        } catch (IOException | ClassNotFoundException | ClassCastException e) {
             registarFalha(e.getMessage());
         }
     }
