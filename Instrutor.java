@@ -8,8 +8,11 @@ import java.io.Serializable;
 public class Instrutor implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    /** Nome do instrutor */
     private String nomeInstrutor;
+    /** Genero do instrutor */
     private String generoInstrutor;
+    /** Cursos e formacoes do instrutor */
     private String formacaoInstrutor;
  
     /**

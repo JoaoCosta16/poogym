@@ -8,7 +8,9 @@ import java.time.LocalDateTime;
 public class AulaGrupo extends Atividade {
     private static final long serialVersionUID = 1L;
 
+    /** Modalidade da aula de grupo */
     private String modalidade;
+    /** Numero maximo de participantes */
     private int capacidadeMaxima;
  
     /**

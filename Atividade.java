@@ -10,10 +10,15 @@ import java.time.format.DateTimeFormatter;
 public abstract class Atividade implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    /** Nome da atividade */
     private String nomeAtividade;
+    /** Instrutor responsavel pela atividade */
     private Instrutor instrutor;
+    /** Data e hora de inicio da atividade */
     private LocalDateTime inicio;
+    /** Duracao da atividade em minutos */
     private int duracao;
+    /** Custo base da atividade em euros */
     private double custoBase;
  
     /**

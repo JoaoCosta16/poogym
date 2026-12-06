@@ -9,10 +9,15 @@ import java.io.Serializable;
 public abstract class Socio implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    /** Nome do socio */
     private String nomeSocio;
+    /** Numero unico do socio */
     private int numeroSocio;
+    /** Endereco de e-mail do socio */
     private String mailSocio;
+    /** Total gasto acumulado pelo socio em euros */
     private double totalGasto;
+    /** Total poupado acumulado pelo socio em euros */
     private double totalPoupado;
     
     /**

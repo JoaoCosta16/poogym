@@ -7,7 +7,9 @@
 public class SocioEmpresa extends Socio{
     private static final long serialVersionUID = 1L;
 
+    /** NIF da empresa parceira */
     private int nifEmpresa;
+    /** Nome da empresa parceira */
     private String nomeEmpresa;
 
     /**

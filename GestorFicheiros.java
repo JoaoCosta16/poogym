@@ -20,10 +20,13 @@ public class GestorFicheiros {
     private static final String FICHEIRO_INSTRUTORES = "instrutores.txt";
     private static final String FICHEIRO_ATIVIDADES = "atividades.txt";
     private static final String FICHEIRO_MARCACOES = "marcacoes.obj";
+    private static final String FICHEIRO_SOCIOS_OBJ = "socios.obj";
+    private static final String FICHEIRO_INSTRUTORES_OBJ = "instrutores.obj";
+    private static final String FICHEIRO_ATIVIDADES_OBJ = "atividades.obj";
 
     private Gestor gestor;
     private ArrayList<String> erros;
-    private boolean falhaMarcacoes;
+    private boolean falhaObj;
 
     /**
      * Cria o gestor de ficheiros
@@ -32,7 +35,7 @@ public class GestorFicheiros {
     public GestorFicheiros(Gestor gestor) {
         this.gestor = gestor;
         this.erros = new ArrayList<>();
-        this.falhaMarcacoes = false;
+        this.falhaObj = false;
     }
 
     /**
@@ -41,9 +44,21 @@ public class GestorFicheiros {
      */
     public ArrayList<String> carregarTudo() {
         erros.clear();
-        carregarSocios();
-        carregarInstrutores();
-        carregarAtividades();
+        if (new File(FICHEIRO_SOCIOS_OBJ).exists()) {
+            carregarSociosObj();
+        } else {
+            carregarSocios();
+        }
+        if (new File(FICHEIRO_INSTRUTORES_OBJ).exists()) {
+            carregarInstrutoresObj();
+        } else {
+            carregarInstrutores();
+        }
+        if (new File(FICHEIRO_ATIVIDADES_OBJ).exists()) {
+            carregarAtividadesObj();
+        } else {
+            carregarAtividades();
+        }
         carregarMarcacoes();
         return new ArrayList<>(erros);
     }
@@ -53,11 +68,31 @@ public class GestorFicheiros {
      * @throws IOException se a escrita falhar ou se o ficheiro existente nao tiver sido lido
      */
     public void guardarMarcacoes() throws IOException {
-        if (falhaMarcacoes) {
+        if (falhaObj) {
             throw new IOException("o ficheiro existente nao foi lido e nao sera substituido");
         }
         try (ObjectOutputStream saida = new ObjectOutputStream(new FileOutputStream(FICHEIRO_MARCACOES))) {
             saida.writeObject(gestor.getMarcacoes());
+        }
+    }
+
+    /**
+     * Guarda socios, instrutores, atividades e marcacoes nos respetivos ficheiros de objetos
+     * @throws IOException se a escrita de algum ficheiro falhar
+     */
+    public void guardarTudo() throws IOException {
+        if (falhaObj) {
+            throw new IOException("o ficheiro existente nao foi lido e nao sera substituido");
+        }
+        guardarObjeto(FICHEIRO_SOCIOS_OBJ, gestor.getSocios());
+        guardarObjeto(FICHEIRO_INSTRUTORES_OBJ, gestor.getInstrutores());
+        guardarObjeto(FICHEIRO_ATIVIDADES_OBJ, gestor.getAtividades());
+        guardarMarcacoes();
+    }
+
+    private void guardarObjeto(String nomeFicheiro, Object objeto) throws IOException {
+        try (ObjectOutputStream saida = new ObjectOutputStream(new FileOutputStream(nomeFicheiro))) {
+            saida.writeObject(objeto);
         }
     }
 
@@ -174,16 +209,81 @@ public class GestorFicheiros {
         }
         try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro))) {
             ArrayList<Marcacao> lidas = (ArrayList<Marcacao>) entrada.readObject();
+
             for (Marcacao m : lidas) {
                 gestor.reporMarcacao(m);
             }
-        } catch (IOException | ClassNotFoundException | ClassCastException e) {
-            registarFalha(e.getMessage());
+        } catch (IOException e) {
+            registarFalha(e.getMessage(), FICHEIRO_MARCACOES);
+        } catch (ClassNotFoundException e) {
+            registarFalha(e.getMessage(), FICHEIRO_MARCACOES);
+        } catch (ClassCastException e) {
+            registarFalha(e.getMessage(), FICHEIRO_MARCACOES);
         }
     }
 
-    private void registarFalha(String motivo) {
-        falhaMarcacoes = true;
-        erros.add("Erro a ler " + FICHEIRO_MARCACOES + ": " + motivo);
+    @SuppressWarnings("unchecked")
+    private void carregarSociosObj() {
+        File ficheiro = new File(FICHEIRO_SOCIOS_OBJ);
+        if (!ficheiro.exists()) {
+            return;
+        }
+        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro))) {
+            ArrayList<Socio> lidos = (ArrayList<Socio>) entrada.readObject();
+            for (Socio s : lidos) {
+                gestor.adicionarSocio(s);
+            }
+        } catch (IOException e) {
+            registarFalha(e.getMessage(), FICHEIRO_SOCIOS_OBJ);
+        } catch (ClassNotFoundException e) {
+            registarFalha(e.getMessage(), FICHEIRO_SOCIOS_OBJ);
+        } catch (ClassCastException e) {
+            registarFalha(e.getMessage(), FICHEIRO_SOCIOS_OBJ);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void carregarInstrutoresObj() {
+        File ficheiro = new File(FICHEIRO_INSTRUTORES_OBJ);
+        if (!ficheiro.exists()) {
+            return;
+        }
+        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro))) {
+            ArrayList<Instrutor> lidos = (ArrayList<Instrutor>) entrada.readObject();
+            for (Instrutor i : lidos) {
+                gestor.adicionarInstrutor(i);
+            }
+        } catch (IOException e) {
+            registarFalha(e.getMessage(), FICHEIRO_INSTRUTORES_OBJ);
+        } catch (ClassNotFoundException e) {
+            registarFalha(e.getMessage(), FICHEIRO_INSTRUTORES_OBJ);
+        } catch (ClassCastException e) {
+            registarFalha(e.getMessage(), FICHEIRO_INSTRUTORES_OBJ);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void carregarAtividadesObj() {
+        File ficheiro = new File(FICHEIRO_ATIVIDADES_OBJ);
+        if (!ficheiro.exists()) {
+            return;
+        }
+        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(ficheiro))) {
+            ArrayList<Atividade> lidos = (ArrayList<Atividade>) entrada.readObject();
+            for (Atividade a : lidos) {
+                gestor.adicionarAtividade(a);
+            }
+        } catch (IOException e) {
+            registarFalha(e.getMessage(), FICHEIRO_ATIVIDADES_OBJ);
+        } catch (ClassNotFoundException e) {
+            registarFalha(e.getMessage(), FICHEIRO_ATIVIDADES_OBJ);
+        } catch (ClassCastException e) {
+            registarFalha(e.getMessage(), FICHEIRO_ATIVIDADES_OBJ);
+        }
+    }   
+
+    private void registarFalha(String motivo, String nomeFicheiro) {
+        falhaObj = true;
+        erros.add("Erro a ler " + nomeFicheiro + ": " + motivo);
     }
 }

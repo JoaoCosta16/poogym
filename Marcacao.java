@@ -10,11 +10,17 @@ import java.time.format.DateTimeFormatter;
 public class Marcacao implements Serializable, Comparable<Marcacao> {
     private static final long serialVersionUID = 1L;
 
+    /** Socio que efetuou a marcacao */
     private Socio socio;
+    /** Atividade marcada */
     private Atividade atividade;
+    /** Data e hora da marcacao */
     private LocalDateTime dataHora;
+    /** Preco base da atividade em euros */
     private double precoBase;
+    /** Valor poupado gracas ao desconto em euros */
     private double poupanca;
+    /** Preco final a pagar apos desconto em euros */
     private double precoFinal;
  
     /**

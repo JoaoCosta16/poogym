@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
  */
 public class SessaoPT extends Atividade {
     private static final long serialVersionUID = 1L;
+    /** Nivel de treino da sessao de personal training */
     private String nivelTreino;
 
     /**

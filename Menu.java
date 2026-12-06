@@ -169,10 +169,10 @@ public class Menu {
                 case 0:
                     System.out.println("A sair...");
                     try {
-                        ficheiros.guardarMarcacoes();
-                        System.out.println("Marcacoes guardadas.");
+                        ficheiros.guardarTudo();
+                        System.out.println("Dados guardados.");
                     } catch (IOException e) {
-                        System.out.println("Erro a guardar marcacoes: " + e.getMessage());
+                        System.out.println("Erro a guardar dados: " + e.getMessage());
                     }
                     break;
                 default:

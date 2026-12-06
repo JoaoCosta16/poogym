@@ -8,6 +8,7 @@ import java.time.LocalDate;
 public class SocioIndividual extends Socio{
     private static final long serialVersionUID = 1L;
 
+    /** Ano de nascimento do socio individual */
     private int anoNascimento;
 
     /**
